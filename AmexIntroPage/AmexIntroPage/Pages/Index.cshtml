@@ -1,0 +1,563 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "AMEX | Premium Experience";
+}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: #090909;
+        color: #f5f0e5;
+    }
+
+    :root {
+        --gold: #d4af37;
+        --light-gold: #f5df9b;
+        --dark-gold: #94701d;
+        --black: #090909;
+        --card-bg: #151515;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        background: #080808;
+        padding: 20px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(212,175,55,0.3);
+        position: relative;
+        z-index: 10;
+    }
+
+    .logo {
+        font-size: 27px;
+        font-weight: 900;
+        letter-spacing: 4px;
+        background: linear-gradient(120deg, #fff1b8, #d4af37, #a67c00);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 35px;
+    }
+
+    .nav-links a {
+        color: #e5dfd0;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    .nav-links a:hover {
+        color: var(--gold);
+    }
+
+    .login-btn {
+        border: 1px solid var(--gold);
+        padding: 11px 25px;
+        border-radius: 30px;
+        color: var(--light-gold) !important;
+    }
+
+    .login-btn:hover {
+        background: var(--gold);
+        color: #000 !important;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 610px;
+        padding: 90px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 60px;
+        background:
+            radial-gradient(ellipse at 85% 50%, #3a2a0d 0%, transparent 40%),
+            linear-gradient(120deg, #080808, #17130a);
+        overflow: hidden;
+    }
+
+    .hero-content {
+        max-width: 570px;
+    }
+
+    .tag {
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        margin-bottom: 24px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 5vw, 65px);
+        line-height: 1.13;
+        margin-bottom: 25px;
+        color: #fff;
+        font-weight: 750;
+    }
+
+    .hero h1 span {
+        background: linear-gradient(120deg, #fff1b8, #d4af37, #a67c00);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .hero p {
+        font-size: 16px;
+        line-height: 1.9;
+        color: #bdb7a8;
+        margin-bottom: 35px;
+    }
+
+    .gold-btn {
+        display: inline-block;
+        padding: 15px 32px;
+        background: linear-gradient(120deg, #f5df9b, #d4af37, #a67c00);
+        color: #100d05;
+        text-decoration: none;
+        font-weight: 800;
+        border-radius: 4px;
+        transition: .3s;
+    }
+
+    .gold-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(212,175,55,.3);
+    }
+
+    /* PREMIUM CARD */
+    .card-wrapper {
+        perspective: 1000px;
+        flex-shrink: 0;
+    }
+
+    .amex-card {
+        width: 370px;
+        height: 235px;
+        border-radius: 17px;
+        padding: 27px;
+        position: relative;
+        overflow: hidden;
+        background:
+            linear-gradient(135deg, #5f491b, #17130b 48%, #94701d);
+        border: 1px solid rgba(255,225,140,.65);
+        box-shadow: 0 25px 65px rgba(0,0,0,.7),
+                    0 0 35px rgba(212,175,55,.15);
+        transform: rotate(-7deg);
+        transition: .5s;
+    }
+
+    .amex-card:hover {
+        transform: rotate(0deg) scale(1.04);
+    }
+
+    .amex-card::before {
+        content: "";
+        position: absolute;
+        width: 270px;
+        height: 270px;
+        border: 1px solid rgba(255,220,130,.2);
+        border-radius: 50%;
+        right: -90px;
+        top: -110px;
+    }
+
+    .amex-card::after {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        border: 1px solid rgba(255,220,130,.15);
+        border-radius: 50%;
+        right: -50px;
+        bottom: -150px;
+    }
+
+    .card-brand {
+        font-size: 28px;
+        letter-spacing: 4px;
+        font-weight: 900;
+        color: #f5df9b;
+    }
+
+    .card-type {
+        position: absolute;
+        right: 27px;
+        top: 35px;
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #e7d49e;
+    }
+
+    .chip {
+        margin-top: 27px;
+        width: 46px;
+        height: 34px;
+        border-radius: 6px;
+        background: linear-gradient(135deg,#fff1b8,#c59b39,#80601d);
+    }
+
+    .card-number {
+        margin-top: 22px;
+        font-size: 17px;
+        letter-spacing: 4px;
+        color: #f5df9b;
+    }
+
+    .card-footer {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        color: #e8d69e;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    /* SECTION */
+    .section {
+        padding: 90px 8%;
+        text-align: center;
+    }
+
+    .section-label {
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 4px;
+    }
+
+    .section h2 {
+        font-size: 38px;
+        margin: 18px 0;
+        color: #f9f4e8;
+    }
+
+    .section-description {
+        max-width: 620px;
+        margin: 0 auto 55px;
+        color: #a9a397;
+        line-height: 1.8;
+    }
+
+    /* BENEFIT CARDS */
+    .features {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 25px;
+    }
+
+    .feature-card {
+        background: linear-gradient(145deg,#191919,#101010);
+        border: 1px solid rgba(212,175,55,.22);
+        padding: 40px 25px;
+        border-radius: 12px;
+        transition: .35s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-9px);
+        border-color: var(--gold);
+        box-shadow: 0 15px 35px rgba(212,175,55,.1);
+    }
+
+    .feature-icon {
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 22px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: rgba(212,175,55,.1);
+        border: 1px solid rgba(212,175,55,.4);
+        color: var(--gold);
+        font-size: 29px;
+    }
+
+    .feature-card h3 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        color: var(--light-gold);
+    }
+
+    .feature-card p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #aaa398;
+    }
+
+    /* PROMOTION */
+    .promo {
+        margin: 0 8% 85px;
+        padding: 65px 55px;
+        border: 1px solid rgba(212,175,55,.45);
+        border-radius: 12px;
+        background:
+            radial-gradient(circle at right, #493614, transparent 55%),
+            #14120d;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    .promo h2 {
+        color: var(--light-gold);
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .promo p {
+        color: #b7b0a0;
+        line-height: 1.8;
+    }
+
+    /* FOOTER */
+    .footer {
+        background: #050505;
+        border-top: 1px solid rgba(212,175,55,.3);
+        padding: 40px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 25px;
+    }
+
+    .footer p {
+        color: #9e9788;
+        font-size: 13px;
+    }
+
+    .footer-links {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+    .footer-links a {
+        text-decoration: none;
+        color: #c8bd9f;
+        font-size: 13px;
+    }
+
+    .footer-links a:hover {
+        color: var(--gold);
+    }
+
+    /* RESPONSIVE */
+    @@media(max-width: 850px) {
+        .hero {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+        }
+
+        .promo {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .footer {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    @@media(max-width: 600px) {
+        .navbar {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .nav-links {
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 17px;
+        }
+
+        .amex-card {
+            width: min(340px, 85vw);
+            height: 215px;
+            transform: none;
+        }
+
+        .section h2 {
+            font-size: 29px;
+        }
+
+        .promo {
+            padding: 40px 20px;
+        }
+    }
+</style>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">AMEX</div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#cards">Our Cards</a>
+        <a href="#contact">Contact</a>
+        <a href="#login" class="login-btn">Login</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">THE ART OF PREMIUM LIVING</div>
+
+        <h1>
+            Experience The
+            <span>Extraordinary.</span>
+        </h1>
+
+        <p>
+            Discover a world of exclusive privileges,
+            exceptional rewards and premium financial
+            experiences. Because you deserve more than ordinary.
+        </p>
+
+        <a href="#cards" class="gold-btn">
+            Explore Privileges →
+        </a>
+
+    </div>
+
+    <div class="card-wrapper" id="cards">
+
+        <div class="amex-card">
+
+            <div class="card-brand">AMEX</div>
+
+            <div class="card-type">PLATINUM</div>
+
+            <div class="chip"></div>
+
+            <div class="card-number">
+                •••• &nbsp; •••• &nbsp; •••• &nbsp; 2026
+            </div>
+
+            <div class="card-footer">
+                <span>MEMBER SINCE 2026</span>
+                <span>PREMIUM</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BENEFITS -->
+<section class="section" id="benefits">
+
+    <div class="section-label">THE AMEX ADVANTAGE</div>
+
+    <h2>Luxury In Every Experience</h2>
+
+    <p class="section-description">
+        More than a financial experience. Discover premium
+        services, exclusive privileges and benefits designed
+        to elevate your everyday lifestyle.
+    </p>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Exclusive Rewards</h3>
+            <p>
+                Unlock rewarding experiences and enjoy
+                exclusive benefits on eligible purchases.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✈</div>
+            <h3>Luxury Travel</h3>
+            <p>
+                Explore premium travel experiences,
+                exclusive offers and lifestyle privileges.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">♧</div>
+            <h3>Premium Security</h3>
+            <p>
+                Enjoy convenient payment experiences
+                supported by security-focused services.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROMOTION -->
+<section class="promo">
+
+    <div>
+        <div class="section-label">YOUR WORLD. YOUR PRIVILEGES.</div>
+
+        <h2>Elegance Is A Lifestyle.</h2>
+
+        <p>
+            Discover premium membership experiences
+            and make every moment memorable.
+        </p>
+    </div>
+
+    <a href="#cards" class="gold-btn">
+        Discover More →
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+
+    <div>
+        <div class="logo">AMEX</div>
+        <p style="margin-top:12px;">
+            Redefining premium experiences.
+        </p>
+    </div>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#cards">Cards</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <p>© 2026 AMEX Landing Page Concept.</p>
+
+</footer>
