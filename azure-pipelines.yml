@@ -134,4 +134,4 @@ stages:
                   azureSubscription: 'AmexAzure-SC'
                   appType: 'webApp'
                   WebAppName: 'amex-webapp-dev-231126'
-                  packageForLinux: '$(pipeline.workspace)/drop/**/*.zip'
+                  package: '$(Pipeline.Workspace)/drop/**/*.zip'
