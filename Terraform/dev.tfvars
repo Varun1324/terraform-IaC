@@ -1,0 +1,5 @@
+environment = "dev"
+rgname = "amex-dev-rsg"
+location = "southindia"
+asp = "amex-dev-sap"
+webapp = "amex-webapp-dev-231126"

@@ -1,0 +1,5 @@
+environment = "prod"
+rgname = "amex-prod-rsg"
+location = "southindia"
+asp = "amex-prod-sap"
+webapp = "amex-webapp-prod-231126"

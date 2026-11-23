@@ -1,0 +1,5 @@
+environment = "qa"
+rgname = "amex-qa-rsg"
+location = "southindia"
+asp = "amex-qa-sap"
+webapp = "amex-webapp-qa-231126"
