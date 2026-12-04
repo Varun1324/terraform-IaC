@@ -1,0 +1,6 @@
+resource_group_name = "rg-module-dev"
+location = "southindia"
+storage_account_name = "amexstoaccdev1989"
+vm_name = "amex-windows-vm-dev-01"
+admin_username = "devopsuser"
+admin_password = "P@ssword#123"
