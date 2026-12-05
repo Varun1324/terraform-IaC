@@ -1,0 +1,10 @@
+project               = "amexgold"
+location              = "southindia"
+vnet_address_space    = "10.20.0.0/16"
+subnet_address_prefix = "10.20.1.0/24"
+vm_count              = 2
+vm_size               = "Standard_D2als_v6"
+admin_username        = "azureuser"
+
+storage_account_count  = 2
+storage_account_prefix = "amexgoldsa"
